@@ -1,0 +1,15 @@
+{
+  "expo": {
+    "name": "MediCitas",
+    "slug": "medicitas",
+    "version": "1.2.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "android": {
+      "package": "com.medicitas.app"
+    },
+    "plugins": [
+      "expo-status-bar"
+    ]
+  }
+}
