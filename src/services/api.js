@@ -1,4 +1,12 @@
-const API_URL = process.env.EXPO_PUBLIC_API_URL || 'http://10.0.2.2:8080/api';
+import Constants from 'expo-constants';
+import { Platform } from 'react-native';
+
+const expoHostUri = Constants.expoConfig?.hostUri;
+const expoHost = expoHostUri
+  ? new URL(`http://${expoHostUri}`).hostname
+  : null;
+const fallbackHost = Platform.OS === 'android' ? '10.0.2.2' : 'localhost';
+const API_URL = process.env.EXPO_PUBLIC_API_URL || `http://${expoHost || fallbackHost}:8080/api`;
 
 async function request(path, options = {}, timeoutMs, timeoutMessage) {
   const controller = timeoutMs ? new AbortController() : null;

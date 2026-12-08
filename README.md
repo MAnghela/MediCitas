@@ -28,10 +28,13 @@ El estado se verifica en `http://localhost:8080/api/health`.
 ### Ejecutar Expo
 Desde la carpeta `MediCitas-Editable`:
 ```powershell
-npx expo start
+npx expo start --lan
 ```
 
-Para Android físico o emulador modifica temporalmente `EXPO_PUBLIC_API_URL` si es necesario:
+La app usa automáticamente la IP local anunciada por Expo para conectarse al backend.
+Conecta el teléfono y la computadora a la misma red.
+
+Si la API está en otro equipo o puerto, configura `EXPO_PUBLIC_API_URL` antes de iniciar Expo:
 - Emulador Android: `http://10.0.2.2:8080/api`
 - Dispositivo físico: `http://TU_IP_LOCAL:8080/api`
 - Web: `http://localhost:8080/api`
